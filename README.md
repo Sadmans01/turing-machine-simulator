@@ -1,39 +1,47 @@
 # Turing Machine Simulator
 
-A 2024 Java coursework project that loads a transition table, maintains a tape,
-state, and head position, and writes a textual execution status to a file.
+A Java program that reads transition rules from a file and simulates changes
+to a Turing machine's state, tape, and head position over a limited number of steps.
+
+Built in 2024.
+
+## How it works
+
+- Loads transition rules into a hash table keyed by state and tape symbol.
+- Reads the initial tape contents from a text file.
+- Starts in state `q1` with the head at index 1.
+- Updates the state, writes a symbol, and moves the head for each matching rule.
+- Writes the execution status to an output file.
 
 ## Build and run
 
-Requires JDK 8 or newer. From the repository root:
+Requires JDK 8 or newer.
 
 ```sh
 javac -d build src/TuringMachine.java
 java -cp build TuringMachine examples/transitions.txt examples/tape.txt build/result.txt 10
 ```
 
-Arguments: transition file, initial tape file, output file, and step/tape limit.
-Each transition has five whitespace-separated fields:
+The four arguments are the transition file, tape input file, output file, and
+step limit. The limit also determines the allocated tape size.
+
+## Transition format
+
+Each line contains five whitespace-separated fields:
 
 ```text
 current_state read_symbol next_state write_symbol direction
+```
+
+For example:
+
+```text
 q1 1 q1 1 S
 ```
 
-The initial state is `q1`, and the head starts at index 1. `L` and `R` move the
-head; other direction values leave it in place. The sample deliberately stays
-on the same cell to demonstrate a bounded run without crossing the tape edge.
+This rule keeps the machine in `q1`, writes `1`, and leaves the head in place.
+Use `L` to move left and `R` to move right.
 
-## Coursework limitations
-
-The source is preserved as recovered. It allocates a fixed tape of the requested
-size and executes at most `steps - 1` iterations. It does not implement explicit
-accept/reject states or robust tape-boundary and argument validation. Only the
-first tape cell is initialized to `b`; unused cells otherwise contain Java's
-default null character.
-
-The original output calls exhausting the iteration budget a "proper" halt,
-and a missing transition an "improper" halt. These labels reflect the original
-implementation; they are not a general definition of Turing-machine halting.
-Use a limit larger than the input length and avoid head moves outside the tape.
-See [source notes](SOURCE_NOTES.md) for provenance.
+Choose a tape size larger than the input and keep head movements within its
+bounds. See [implementation notes](SOURCE_NOTES.md) for how stopping conditions
+and output messages are handled.
