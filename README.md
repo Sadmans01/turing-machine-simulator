@@ -45,3 +45,14 @@ Use `L` to move left and `R` to move right.
 Choose a tape size larger than the input and keep head movements within its
 bounds. See [implementation notes](SOURCE_NOTES.md) for how stopping conditions
 and output messages are handled.
+
+## Sample result
+
+The included stay-in-place rule runs until the step budget is reached and
+writes this message to `build/result.txt`:
+
+```text
+Machine halted properly within the maximum number of transitions.
+```
+
+The message reports the step-budget stopping condition used by this version.
